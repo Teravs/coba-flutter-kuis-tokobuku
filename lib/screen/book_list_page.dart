@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../models/book_model.dart';
 import '../core/app_color.dart';
 import 'book_detail_page.dart';
+import 'login_page.dart';
+import 'profile_page.dart';
 
 class BookListPage extends StatefulWidget {
   final String username;
@@ -49,6 +51,37 @@ class _BookListPageState extends State<BookListPage> {
         title: Text("Welcome ${widget.username}"),
         backgroundColor: AppColor.primary,
         foregroundColor: Colors.black,
+
+        actions: [
+
+          // PROFILE
+          IconButton(
+            icon: const Icon(Icons.person),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ProfilePage(username: widget.username),
+                ),
+              );
+            },
+          ),
+
+          // LOGOUT
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const LoginPage(),
+                ),
+                (route) => false,
+              );
+            },
+          ),
+        ],
       ),
 
       body: ListView.builder(

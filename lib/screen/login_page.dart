@@ -21,7 +21,18 @@ class _LoginPageState extends State<LoginPage> {
 
     if (username == "064" && password == "064") {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Login berhasil")),
+        SnackBar(
+          content: const Text(
+            "Login Berhasil",
+            style: TextStyle(color: AppColor.textPrimary),
+          ),
+          backgroundColor: AppColor.primary,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          duration: const Duration(seconds: 2),
+        ),
       );
 
       Navigator.pushReplacement(
@@ -32,7 +43,18 @@ class _LoginPageState extends State<LoginPage> {
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Login gagal")),
+        SnackBar(
+          content: const Text(
+            "Login gagal",
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: AppColor.error,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
+          duration: const Duration(seconds: 2),
+        ),
       );
     }
   }
